@@ -4,7 +4,7 @@
 
 **TL;DR:** Magi 2 is Sand AI's video model for long single takes. Through the ImagineArt API it animates one start image into a 4 to 30 second 1080p clip, with sound. ImagineArt's Magi 2 price is being confirmed.
 
-[![GitHub stars](https://img.shields.io/github/stars/imagine-art/magi-2-api?style=flat)](https://github.com/imagine-art/magi-2-api/stargazers) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE) [![Powered by ImagineArt](https://img.shields.io/badge/Powered_by-ImagineArt-111111)](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=badge)
+[![GitHub stars](https://img.shields.io/github/stars/imagine-art/magi-2-api?style=flat&label=stars)](https://github.com/imagine-art/magi-2-api) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE) [![Powered by ImagineArt](https://img.shields.io/badge/Powered_by-ImagineArt-111111)](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=badge)
 
 <p align="center"><img src="./assets/hero.gif" width="800" alt="Magi 2 API example clip: Single continuous take"></p>
 
