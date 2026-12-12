@@ -6,7 +6,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/imagine-art/magi-2-api?style=flat&label=stars)](https://github.com/imagine-art/magi-2-api) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE) [![Powered by ImagineArt](https://img.shields.io/badge/Powered_by-ImagineArt-111111)](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=badge)
 
-<p align="center"><img src="./assets/hero.gif" width="800" alt="Magi 2 API example clip: Single continuous take"></p>
+<p align="center"><img src="./assets/hero.gif" width="800" alt="Magi 2 API example clip: old tailor measures a jacket and speaks to camera"></p>
 
 <p align="center"><a href="./assets/clips/hero.mp4">▶ Watch with sound</a> · <a href="https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=hero">Try Magi 2 on ImagineArt</a></p>
 
@@ -61,81 +61,24 @@ Real 35mm film still, eye-level medium shot, 40mm lens. An old man in his late 7
 
 Real Magi 2 clips with the exact prompts that made them. Click a clip to watch with sound, copy the prompt, or run it on ImagineArt.
 
-### Cinematic · 10 s
+### Tailor dialogue · 8 s
 
-<a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Magi 2 hero example clip, silent preview"></a>
-
-Video prompt (`magi-2.0`, 10 s, 1080p):
-
-```text
-Single continuous take. 0-3s: low tracking shot racing beside a vintage red motorcycle on a wet coastal cliff road at dawn, spray kicking off the tires. 3-7s: the camera rises over the rider as the road bends and the sea opens up below, waves exploding against the rocks. 7-10s: the rider leans into the turn as the sun breaks through the clouds. Sound: engine roar rising and falling, rushing wind, distant surf. No music.
-```
-
-<details><summary>Start frame prompt (imagineart-2.0, 16:9)</summary>
-
-```text
-Low side-angle chase shot of one rider on a vintage red motorcycle speeding along a wet coastal cliff road at dawn, the whole bike in frame, spray kicking off the tires, the sea and rocks far below on the right, soft dawn light through clouds, motion blur on the road, cinematic photo
-```
-</details>
-
-[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-hero)
-
-### Dialogue · 8 s
-
-<a href="./assets/clips/dialogue.mp4"><img src="./assets/previews/dialogue.gif" width="640" alt="Magi 2 dialogue example clip, silent preview"></a>
+<a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Magi 2 example: old tailor measures a jacket and speaks to camera, silent preview"></a>
 
 Video prompt (`magi-2.0`, 8 s, 1080p):
 
 ```text
-A street food vendor in a busy night market tosses noodles in a flaming wok, then looks at the camera and says: "Thirty years. Same pan. Same recipe." Handheld medium close-up, neon signs blurred behind him. Sound: sizzling oil, crowd chatter, a scooter passing.
+An old tailor in a small wood-panelled shop measures a suit jacket on a mannequin, then turns his head, looks up at camera and says: "Measure twice. Cut once. Every time." Warm window light, natural lip-sync, calm low voice, real 35mm film look, correct hands, locked-off camera. Sound: his voice, the tape measure, faint street outside, no music.
 ```
 
-<details><summary>Start frame prompt (imagineart-2.0, 16:9)</summary>
+<details><summary>Start frame prompt (seedream-v5.5, 16:9)</summary>
 
 ```text
-Handheld medium close-up of a middle-aged street food vendor at a busy night market tossing noodles in a flaming wok, neon signs blurred behind him, steam and fire, cinematic photo
+Real 35mm film still, eye-level medium shot inside a small old wood-panelled tailor's shop. An old tailor in his early 70s with short grey hair, reading glasses pushed up on his forehead and a neat grey moustache, wearing a white shirt with rolled sleeves and a dark waistcoat, a yellow fabric tape measure around his neck, stands beside a mannequin wearing an unfinished navy suit jacket with white basting stitches, holding the tape across the shoulders. Warm window light from the left, bolts of wool fabric on wooden shelves behind him, a pair of heavy shears on the cutting table. Kodak Portra 400 grain, muted true-to-life colour, real skin texture with pores and age spots, real wool texture. Correct hands with five fingers each. No text, no numbers readable on the tape, no signs, no logos, no watermarks, no CGI sheen, no HDR.
 ```
 </details>
 
-[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-dialogue)
-
-### Single take · 12 s
-
-<a href="./assets/clips/timed.mp4"><img src="./assets/previews/timed.gif" width="640" alt="Magi 2 timed example clip, silent preview"></a>
-
-Video prompt (`magi-2.0`, 12 s, 1080p):
-
-```text
-0-4s: wide shot of a lighthouse on black rocks in a storm, waves crashing over it. 4-8s: inside, an old keeper lights the lamp, warm glow on his face. 8-12s: close-up of the giant lens turning as the beam sweeps out over the dark sea. Sound: howling wind, thunder, the creak of the lamp mechanism.
-```
-
-<details><summary>Start frame prompt (imagineart-2.0, 16:9)</summary>
-
-```text
-Wide shot of a lighthouse on black rocks in a violent storm at night, huge waves crashing over the rocks, dark clouds, cinematic photo
-```
-</details>
-
-[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-timed)
-
-### Product ad · 6 s
-
-<a href="./assets/clips/product.mp4"><img src="./assets/previews/product.gif" width="640" alt="Magi 2 product example clip, silent preview"></a>
-
-Video prompt (`magi-2.0`, 6 s, 1080p):
-
-```text
-A matte black wristwatch rotates slowly on a slab of wet black stone as droplets fall in slow motion around it. Slow orbit camera, studio rim light, reflections on the stone. Sound: soft drips, a low hum, one clean tick at the end.
-```
-
-<details><summary>Start frame prompt (imagineart-2.0, 16:9)</summary>
-
-```text
-A matte black wristwatch with no logo or text resting on a slab of wet black stone, water droplets frozen in the air around it, studio rim light, reflections on the stone, dark background, product photo
-```
-</details>
-
-[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-product)
+[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-hero)
 
 ## Quickstart (60 seconds)
 
@@ -197,7 +140,7 @@ claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art 
 | Input | Type | Required | Range | Example |
 |---|---|---|---|---|
 | `image_url` | string (URL) | yes | public image URL, up to 2,048 characters | `"https://…/start.jpg"` |
-| `prompt` | string | yes | 1 to 2,000 characters | `"Single continuous take. …"` |
+| `prompt` | string | yes | 1 to 2,000 characters | `"An old tailor in a small …"` |
 | `duration` | string | no | "4" to "30" seconds | `"10"` |
 
 Output is 1080p MP4 with an AAC stereo track. There is no resolution input. Live list: `GET https://api.imagine.art/v1/models/magi-2.0`.
@@ -206,7 +149,7 @@ Output is 1080p MP4 with an AAC stereo track. There is no resolution input. Live
 
 Formula: Start image: subject + place + light. Video prompt: action + camera move + `Sound:` what you hear.
 
-- For one long shot, say `Single continuous take` and add time marks (`0-3s: … 3-7s: …`), as in the hero example.
+- For one long shot, say `one continuous take` and walk through it in order (`Morning: … Midday: … Night: …`).
 - Describe the sound in the same prompt (`Sound: engine roar, wind. No music.`). The clip comes back with it.
 - Put the subject and the light in the start image; spend the video prompt on camera movement and what changes.
 - For spoken lines, quote them exactly and say who says them.
