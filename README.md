@@ -6,7 +6,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/imagine-art/magi-2-api?style=flat&label=stars)](https://github.com/imagine-art/magi-2-api) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE) [![Powered by ImagineArt](https://img.shields.io/badge/Powered_by-ImagineArt-111111)](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=badge)
 
-<p align="center"><img src="./assets/hero.gif" width="800" alt="Magi 2 API example clip: old tailor measures a jacket and speaks to camera"></p>
+<p align="center"><img src="./assets/hero.gif" width="800" alt="Magi 2 API example clip: one café table by the window from morning to night in a single take"></p>
 
 <p align="center"><a href="./assets/clips/hero.mp4">▶ Watch with sound</a> · <a href="https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=hero">Try Magi 2 on ImagineArt</a></p>
 
@@ -61,9 +61,28 @@ Real 35mm film still, eye-level medium shot, 40mm lens. An old man in his late 7
 
 Real Magi 2 clips with the exact prompts that made them. Click a clip to watch with sound, copy the prompt, or run it on ImagineArt.
 
+### Café table, morning to night · 20 s
+
+<a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Magi 2 example: one café table by the window from morning to night in a single take, silent preview"></a>
+
+Video prompt (`magi-2.0`, 20 s, 1080p):
+
+```text
+One continuous locked-off take with no cuts, a day passing at a small corner cafe table by the window; the camera, table and chairs never move. Morning: soft sunlight, the woman in the cream sweater reads, closes her book, picks up her book and her coffee cup and carries both away as she walks out of frame to the left. Midday: hard sunlight, a couple walks in from the left, sits, laughs, then stands and walks out to the left. While the table stays empty the daylight slowly warms to golden evening over several seconds. Evening: a man walks in from the left carrying a plain brown paper notebook and a pen, sits, opens the notebook and writes by hand, then closes it and carries it out to the left. The street lamps outside slowly come on. Night: a waiter walks in from the left, wipes the table with a cloth and turns the chair up onto it. Every object and person stays solid and only moves when a hand moves it; nothing appears, vanishes or jumps. Real 35mm film look, correct hands, no text, no logos anywhere. Sound: cafe ambience that changes with the time of day, cups, chairs, a pen on paper, the street outside.
+```
+
+<details><summary>Start frame prompt (seedream-v5.5, 16:9)</summary>
+
+```text
+Real 35mm film still, locked-off eye-level medium-wide shot of a small corner cafe table by a large window in the early morning. A woman in her early 30s with shoulder-length brown hair, wearing a cream knit sweater, sits at the small round marble table reading a paperback book, a white ceramic cup of coffee beside her. Soft low morning sunlight comes through the window and falls across the table, a quiet city street with parked bicycles softly out of focus outside. Wooden chairs, a simple tiled floor. Kodak Portra 400 grain, muted true-to-life colour, real skin texture with pores, real knit texture. Correct hands with five fingers each. No text, no signs, no logos, no menu boards, no lettering on the window or the book cover, no watermarks, no CGI sheen, no HDR.
+```
+</details>
+
+[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-hero)
+
 ### Tailor dialogue · 8 s
 
-<a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Magi 2 example: old tailor measures a jacket and speaks to camera, silent preview"></a>
+<a href="./assets/clips/dialogue.mp4"><img src="./assets/previews/dialogue.gif" width="640" alt="Magi 2 example: old tailor measures a jacket and speaks to camera, silent preview"></a>
 
 Video prompt (`magi-2.0`, 8 s, 1080p):
 
@@ -78,7 +97,7 @@ Real 35mm film still, eye-level medium shot inside a small old wood-panelled tai
 ```
 </details>
 
-[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-hero)
+[Run this prompt on ImagineArt →](https://platform.imagine.art/models/sandai/magi-2.0?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=example-dialogue)
 
 ## Quickstart (60 seconds)
 
@@ -140,7 +159,7 @@ claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art 
 | Input | Type | Required | Range | Example |
 |---|---|---|---|---|
 | `image_url` | string (URL) | yes | public image URL, up to 2,048 characters | `"https://…/start.jpg"` |
-| `prompt` | string | yes | 1 to 2,000 characters | `"An old tailor in a small …"` |
+| `prompt` | string | yes | 1 to 2,000 characters | `"One continuous locked-off take …"` |
 | `duration` | string | no | "4" to "30" seconds | `"10"` |
 
 Output is 1080p MP4 with an AAC stereo track. There is no resolution input. Live list: `GET https://api.imagine.art/v1/models/magi-2.0`.
