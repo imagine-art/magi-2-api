@@ -51,11 +51,11 @@ A paper boat sails down a rain-flooded city street at night, neon reflections ri
 
 ## Magi 2 examples
 
-Real Magi 2 clips with the exact prompts that made them. Click a frame to watch with sound, copy the prompt, or run it on ImagineArt.
+Real Magi 2 clips with the exact prompts that made them. Click a clip to watch with sound, copy the prompt, or run it on ImagineArt.
 
 ### Cinematic · 10 s
 
-<a href="./assets/clips/hero.mp4"><img src="./assets/frames/hero.jpg" width="640" alt="Magi 2 hero example start frame"></a>
+<a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Magi 2 hero example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 10 s, 1080p):
 
@@ -74,7 +74,7 @@ Low side-angle chase shot of one rider on a vintage red motorcycle speeding alon
 
 ### Dialogue · 8 s
 
-<a href="./assets/clips/dialogue.mp4"><img src="./assets/frames/dialogue.jpg" width="640" alt="Magi 2 dialogue example start frame"></a>
+<a href="./assets/clips/dialogue.mp4"><img src="./assets/previews/dialogue.gif" width="640" alt="Magi 2 dialogue example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 8 s, 1080p):
 
@@ -93,7 +93,7 @@ Handheld medium close-up of a middle-aged street food vendor at a busy night mar
 
 ### Single take · 12 s
 
-<a href="./assets/clips/timed.mp4"><img src="./assets/frames/timed.jpg" width="640" alt="Magi 2 timed example start frame"></a>
+<a href="./assets/clips/timed.mp4"><img src="./assets/previews/timed.gif" width="640" alt="Magi 2 timed example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 12 s, 1080p):
 
@@ -112,7 +112,7 @@ Wide shot of a lighthouse on black rocks in a violent storm at night, huge waves
 
 ### Product ad · 6 s
 
-<a href="./assets/clips/product.mp4"><img src="./assets/frames/product.jpg" width="640" alt="Magi 2 product example start frame"></a>
+<a href="./assets/clips/product.mp4"><img src="./assets/previews/product.gif" width="640" alt="Magi 2 product example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 6 s, 1080p):
 
