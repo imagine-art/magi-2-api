@@ -27,7 +27,8 @@ ImagineArt's Magi 2 price is being confirmed and will be added here. Replicate d
 
 The same start frame and the same prompt, 5 seconds on each of four video models. Sound is on in every clip.
 
-<p align="center"><img src="./assets/compare.gif" width="800" alt="One paper boat prompt and start frame run on Magi 2, Kling 4, Seedance 2.5 and MiniMax H3"></p>
+<p align="center"><img src="./assets/compare.gif" width="800" alt="One tea-pouring prompt and start frame run on Magi 2, Kling 4, Seedance 2.5 and MiniMax H3"></p>
+<p align="center"><a href="./assets/clips/compare-grid.mp4">▶ Watch all 4 with sound</a> (each model's sound plays in turn)</p>
 
 | Model | Repo | 5 s clip on ImagineArt | Watch |
 |---|---|---|---|
@@ -37,8 +38,15 @@ The same start frame and the same prompt, 5 seconds on each of four video models
 | MiniMax H3 | [imagine-art/minimax-h3-api](https://github.com/imagine-art/minimax-h3-api) | $0.165 (768p) | [clip with sound](https://github.com/imagine-art/minimax-h3-api/blob/main/assets/clips/compare.mp4) |
 
 ```text
-A paper boat sails down a rain-flooded city street at night, neon reflections rippling around it, a cat watching from a doorway as it passes. Low camera at water level following the boat. Sound: rain, trickling water, distant thunder.
+He pours the tea slowly, steam rising through the sunlight, he sets the kettle down, looks out the window and gives a small smile. Locked-off camera. Sound: kettle pour, cup clink, birds outside, quiet room.
 ```
+
+<details><summary>Start frame prompt (seedream-v5.5, 16:9)</summary>
+
+```text
+Real 35mm film still, eye-level medium shot, 40mm lens. An old man in his late 70s with white stubble, thinning white hair and a lined face, wearing a grey wool cardigan over a plain collared shirt, sits at a small worn wooden kitchen table by a window in the early morning. He holds an old steel kettle with a clearly visible dent in its side, the spout just above an empty clear glass cup on the table, about to pour; nothing is pouring yet, the glass is completely empty and dry. A thin wisp of steam rises from the kettle spout. Very low, warm golden sunrise light comes through the window at a shallow angle, long warm shadows across the table, the steam glowing in the light, a small potted plant on the sill, a simple plain kitchen behind him slightly out of focus. Kodak Portra 400 grain, muted true-to-life colour, real skin texture with pores, age spots and fine wrinkles, real wool texture, real scratches on the steel. Correct hands with five fingers each. No text, no labels, no logos, no watermarks, no CGI sheen, no HDR.
+```
+</details>
 
 ## Contents
 
@@ -51,11 +59,11 @@ A paper boat sails down a rain-flooded city street at night, neon reflections ri
 
 ## Magi 2 examples
 
-Real Magi 2 clips with the exact prompts that made them. Click a frame to watch with sound, copy the prompt, or run it on ImagineArt.
+Real Magi 2 clips with the exact prompts that made them. Click a clip to watch with sound, copy the prompt, or run it on ImagineArt.
 
 ### Cinematic · 10 s
 
-<a href="./assets/clips/hero.mp4"><img src="./assets/frames/hero.jpg" width="640" alt="Magi 2 hero example start frame"></a>
+<a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Magi 2 hero example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 10 s, 1080p):
 
@@ -74,7 +82,7 @@ Low side-angle chase shot of one rider on a vintage red motorcycle speeding alon
 
 ### Dialogue · 8 s
 
-<a href="./assets/clips/dialogue.mp4"><img src="./assets/frames/dialogue.jpg" width="640" alt="Magi 2 dialogue example start frame"></a>
+<a href="./assets/clips/dialogue.mp4"><img src="./assets/previews/dialogue.gif" width="640" alt="Magi 2 dialogue example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 8 s, 1080p):
 
@@ -93,7 +101,7 @@ Handheld medium close-up of a middle-aged street food vendor at a busy night mar
 
 ### Single take · 12 s
 
-<a href="./assets/clips/timed.mp4"><img src="./assets/frames/timed.jpg" width="640" alt="Magi 2 timed example start frame"></a>
+<a href="./assets/clips/timed.mp4"><img src="./assets/previews/timed.gif" width="640" alt="Magi 2 timed example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 12 s, 1080p):
 
@@ -112,7 +120,7 @@ Wide shot of a lighthouse on black rocks in a violent storm at night, huge waves
 
 ### Product ad · 6 s
 
-<a href="./assets/clips/product.mp4"><img src="./assets/frames/product.jpg" width="640" alt="Magi 2 product example start frame"></a>
+<a href="./assets/clips/product.mp4"><img src="./assets/previews/product.gif" width="640" alt="Magi 2 product example clip, silent preview"></a>
 
 Video prompt (`magi-2.0`, 6 s, 1080p):
 
@@ -219,7 +227,7 @@ Made a good Magi 2 clip? [Share the prompt](https://github.com/imagine-art/magi-
 
 **Can I use the videos commercially?** See ImagineArt's terms on [platform.imagine.art](https://platform.imagine.art/?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=faq-terms).
 
-**Magi 2 vs Kling 4: which should I use?** Magi 2: 4 to 30 s, 1080p only, single takes. Kling 4: 3 to 30 s, 720p or 1080p. Both made the same paper boat clip [above](#same-prompt-4-models); see [Kling 4 API](https://github.com/imagine-art/kling-4-api) for its examples.
+**Magi 2 vs Kling 4: which should I use?** Magi 2: 4 to 30 s, 1080p only, single takes. Kling 4: 3 to 30 s, 720p or 1080p. Both made the same tea clip [above](#same-prompt-4-models); see [Kling 4 API](https://github.com/imagine-art/kling-4-api) for its examples.
 
 **Is text-to-video available?** Not through the API: `image_url` is required. Make the start frame with any image model, as in the quickstart.
 
