@@ -65,7 +65,7 @@ Real Magi 2 clips with the exact prompts that made them. Click a clip to watch w
 
 <a href="./assets/clips/hero.mp4"><img src="./assets/hero.gif" width="640" alt="Magi 2 example: one café table by the window from morning to night in a single take, silent preview"></a>
 
-Video prompt (`magi-2.0`, 20 s, 1080p):
+Video prompt (`magi-2.0-frames`, 20 s, 1080p):
 
 ```text
 One continuous locked-off take with no cuts, a day passing at a small corner cafe table by the window; the camera, table and chairs never move. Morning: soft sunlight, the woman in the cream sweater reads, closes her book, picks up her book and her coffee cup and carries both away as she walks out of frame to the left. Midday: hard sunlight, a couple walks in from the left, sits, laughs, then stands and walks out to the left. While the table stays empty the daylight slowly warms to golden evening over several seconds. Evening: a man walks in from the left carrying a plain brown paper notebook and a pen, sits, opens the notebook and writes by hand, then closes it and carries it out to the left. The street lamps outside slowly come on. Night: a waiter walks in from the left, wipes the table with a cloth and turns the chair up onto it. Every object and person stays solid and only moves when a hand moves it; nothing appears, vanishes or jumps. Real 35mm film look, correct hands, no text, no logos anywhere. Sound: cafe ambience that changes with the time of day, cups, chairs, a pen on paper, the street outside.
@@ -84,7 +84,7 @@ Real 35mm film still, locked-off eye-level medium-wide shot of a small corner ca
 
 <a href="./assets/clips/dialogue.mp4"><img src="./assets/previews/dialogue.gif" width="640" alt="Magi 2 example: old tailor measures a jacket and speaks to camera, silent preview"></a>
 
-Video prompt (`magi-2.0`, 8 s, 1080p):
+Video prompt (`magi-2.0-frames`, 8 s, 1080p):
 
 ```text
 An old tailor in a small wood-panelled shop measures a suit jacket on a mannequin, then turns his head, looks up at camera and says: "Measure twice. Cut once. Every time." Warm window light, natural lip-sync, calm low voice, real 35mm film look, correct hands, locked-off camera. Sound: his voice, the tape measure, faint street outside, no music.
@@ -107,14 +107,14 @@ Get an API key at [platform.imagine.art](https://platform.imagine.art/?utm_sourc
 export IMAGINE_API_KEY=your_key
 ```
 
-Magi 2 on the API is image-to-video: make a start frame (any image model; here `imagineart-2.0`), then animate it.
+`magi-2.0-frames` is image-to-video: make a start frame (any image model; here `imagineart-2.0`), then animate it.
 
 ### curl
 
 ```bash
 curl -s https://api.imagine.art/v1/video/generate \
   -H "Authorization: Bearer $IMAGINE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model": "magi-2.0", "input": {"image_url": "https://…/start.jpg", "prompt": "the rider leans into the turn as the sun breaks through", "duration": "10"}}'
+  -d '{"model": "magi-2.0-frames", "input": {"image_url": "https://…/start.jpg", "prompt": "the rider leans into the turn as the sun breaks through", "duration": "10"}}'
 # -> {"status":"success","data":{"id":"…"}}. Poll GET /v1/generations/<id>/status until data.status is "completed"; the clip is data.videos[0].url
 ```
 
@@ -133,7 +133,7 @@ const frame = await imagine.image.generate({
 });
 
 const clip = await imagine.video.generate({
-  model: "magi-2.0",
+  model: "magi-2.0-frames",
   input: { image_url: frame.images?.[0]?.url, prompt: "the rider leans into the turn as the sun breaks through", duration: "10" },
 });
 
@@ -154,7 +154,7 @@ claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art 
 
 ## Magi 2 parameters
 
-`POST https://api.imagine.art/v1/video/generate` with `{"model": "magi-2.0", "input": {…}}`. Mode: image-to-video.
+`POST https://api.imagine.art/v1/video/generate` with `{"model": "magi-2.0-frames", "input": {…}}`. Mode: image-to-video.
 
 | Input | Type | Required | Range | Example |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art 
 | `prompt` | string | yes | 1 to 2,000 characters | `"One continuous locked-off take …"` |
 | `duration` | string | no | "4" to "30" seconds | `"10"` |
 
-Output is 1080p MP4 with an AAC stereo track. There is no resolution input. Live list: `GET https://api.imagine.art/v1/models/magi-2.0`.
+Output is 1080p MP4 with an AAC stereo track. There is no resolution input. Live list: `GET https://api.imagine.art/v1/models/magi-2.0-frames`.
 
 ## Magi 2 prompt tips
 
@@ -185,13 +185,13 @@ Made a good Magi 2 clip? [Share the prompt](https://github.com/imagine-art/magi-
 
 **How long can a Magi 2 clip be?** 30 seconds (`duration` "4" to "30").
 
-**Does it generate audio?** Yes. Every example clip came back with an AAC stereo track. Describe the sound in the prompt; there is no input to turn audio off.
+**Does it generate audio?** Yes. Every example clip came back with an AAC stereo track. Describe the sound in the prompt; send `"generate_audio": false` to turn audio off.
 
 **Can I use the videos commercially?** See ImagineArt's terms on [platform.imagine.art](https://platform.imagine.art/?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=faq-terms).
 
 **Magi 2 vs Kling 4: which should I use?** Magi 2: 4 to 30 s, 1080p only, single takes. Kling 4: 3 to 30 s, 720p or 1080p. Both made the same tea clip [above](#same-prompt-4-models); see [Kling 4 API](https://github.com/imagine-art/kling-4-api) for its examples.
 
-**Is text-to-video available?** Not through the API: `image_url` is required. Make the start frame with any image model, as in the quickstart.
+**Is text-to-video available?** Yes: send a `prompt` and no `image_url` to `magi-2.0`. To animate an image, use `magi-2.0-frames`, as in the quickstart.
 
 ## Related projects
 
