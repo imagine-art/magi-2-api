@@ -60,8 +60,9 @@ class ExampleTests:
                      image, (*image, "--prompt", "x" * 2001), ("--image", "a.jpg", "--prompt", "p"),
                      ("--text-to-video", "--prompt", "p", "--end-image", "https://example.com/b.jpg"),
                      (*image, "--text-to-video", "--prompt", "p"), ("--resume", "video-1", "--prompt", "p"),
+                     ("--resume", "video-1", "--duration", "20"), ("--duration", "0"),
                      ("--download", "README.md"), ("--nope",)]:
-            with self.subTest(args=args[:2]):
+            with self.subTest(args=[a[:40] for a in args]):
                 self.assertNotEqual(self.run_example(*args).returncode, 0)
         self.assertEqual(self.api.requests, [])
 

@@ -95,7 +95,7 @@ def parse_args():
     start.add_argument("--frame-prompt", metavar="TEXT", help="prompt for a new start frame")
     start.add_argument("--text-to-video", action="store_true", help="no start image (model magi-2.0)")
     p.add_argument("--end-image", metavar="URL", help="image the clip should end on")
-    p.add_argument("--duration", type=int, default=20, help="seconds, 4 to 30 (default: 20)")
+    p.add_argument("--duration", type=int, help="seconds, 4 to 30 (default: 20)")
     p.add_argument("--aspect-ratio", choices=ASPECT_RATIOS)
     p.add_argument("--no-audio", action="store_true", help="make a silent clip")
     p.add_argument("--resume", metavar="ID", help="wait for a video job you already submitted")
@@ -106,10 +106,11 @@ def parse_args():
         p.error(f"{args.download} already exists")
     if args.resume:
         others = (args.prompt, args.image, args.frame_prompt, args.text_to_video, args.end_image, args.no_audio,
-                  args.aspect_ratio)
+                  args.aspect_ratio, args.duration)
         if any(v not in (None, False) for v in others):
             p.error("--resume only combines with --download")
         return args
+    args.duration = 20 if args.duration is None else args.duration
     if not 4 <= args.duration <= 30:
         p.error("--duration must be from 4 to 30")
     for name in ("prompt", "frame_prompt"):
