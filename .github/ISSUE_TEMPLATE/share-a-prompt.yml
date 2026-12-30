@@ -17,8 +17,8 @@ body:
   - type: input
     id: settings
     attributes:
-      label: Duration and resolution
-      placeholder: 5 s, 720p
+      label: Duration and aspect ratio
+      placeholder: 5 s, 16:9
   - type: input
     id: clip
     attributes:
