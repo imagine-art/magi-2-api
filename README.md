@@ -122,6 +122,16 @@ Full loop with the start frame and polling: [`examples/curl.sh`](./examples/curl
 
 All three examples print the generation id as soon as a job is submitted, so you can still fetch a paid job if you stop waiting. The curl and Python examples retry network errors, 429 and 5xx on status checks, never resend a request that may already have been charged, and stop after `MAGI_TIMEOUT` seconds (default 900). Run their tests without a key or credits: `python -m unittest discover -s tests`.
 
+### Use your own image or prompt
+
+The curl, Node.js and Python examples take the same options (`--help` lists them), and check them before anything is submitted:
+
+```bash
+python examples/python.py --image https://…/start.jpg --prompt "slow push in. Sound: rain" --duration 8
+python examples/python.py --text-to-video --prompt "a lighthouse in a storm" --aspect-ratio 9:16 --no-audio
+python examples/python.py --resume <video-generation-id> --download clip.mp4
+```
+
 ### Node.js with [@imagineartofficial/sdk](https://github.com/imagine-art/imagine-js)
 
 ```js
