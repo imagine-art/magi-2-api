@@ -182,6 +182,8 @@ Live list: `GET https://api.imagine.art/v1/models/magi-2.0`.
 
 Output URLs are signed and expire after 166 hours, so download the clips you want to keep.
 
+`python scripts/check_repo.py --live` compares the two tables above with the live model list; CI runs it weekly.
+
 ## Magi 2 prompt tips
 
 Formula: Start image: subject + place + light. Video prompt: action + camera move + `Sound:` what you hear.

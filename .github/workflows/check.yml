@@ -1,0 +1,39 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # the API can change without a commit here
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_repo.py
+      - run: bash -n examples/curl.sh && node --check examples/node.mjs && python3 -m py_compile examples/python.py
+      # The example tests and their dependencies, when present.
+      - run: |
+          pip install requests
+          [ ! -f tests/mock_api.py ] || npm i --no-save --no-package-lock @imagineartofficial/sdk
+          python3 -m unittest discover -s tests
+
+  live:
+    # Not on pull requests: an API outage or change must not block unrelated work.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_repo.py --live
