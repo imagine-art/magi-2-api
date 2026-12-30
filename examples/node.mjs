@@ -7,14 +7,23 @@ const VIDEO_PROMPT = "One continuous locked-off take with no cuts, a day passing
 
 const imagine = new Imagine(); // reads IMAGINE_API_KEY
 
-const frame = await imagine.image.generate({
+// Submit and wait separately, so the id is on screen before the long wait: if polling gives up,
+// the job may still finish, and you can fetch it with imagine.generations.get(id).
+async function generate(kind, params, options) {
+  const { id } = await imagine[kind].generate(params, { wait: false });
+  console.error(`${kind} generation id: ${id}`);
+  return imagine.generations.wait(id, options);
+}
+
+const frame = await generate("image", {
   model: "imagineart-2.0",
   input: { prompt: FRAME_PROMPT, aspect_ratio: "16:9" },
-});
+}, { pollIntervalMs: 3000 });
 console.log("start frame:", frame.images?.[0]?.url);
 
-const clip = await imagine.video.generate(
+const clip = await generate(
+  "video",
   { model: "magi-2.0-frames", input: { image_url: frame.images?.[0]?.url, prompt: VIDEO_PROMPT, duration: "20" } },
-  { timeoutMs: 15 * 60_000 },
+  { pollIntervalMs: 5000, timeoutMs: 15 * 60_000 },
 );
 console.log("video:", clip.videos?.[0]?.url);

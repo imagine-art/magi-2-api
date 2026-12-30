@@ -120,6 +120,8 @@ curl -s https://api.imagine.art/v1/video/generate \
 
 Full loop with the start frame and polling: [`examples/curl.sh`](./examples/curl.sh).
 
+All three examples print the generation id as soon as a job is submitted, so you can still fetch a paid job if you stop waiting. The curl and Python examples retry network errors, 429 and 5xx on status checks, never resend a request that may already have been charged, and stop after `MAGI_TIMEOUT` seconds (default 900). Run their tests without a key or credits: `python -m unittest discover -s tests`.
+
 ### Node.js with [@imagineartofficial/sdk](https://github.com/imagine-art/imagine-js)
 
 ```js
