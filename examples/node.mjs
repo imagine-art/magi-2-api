@@ -3,6 +3,7 @@
 // With no options it makes the café example. Use --help to animate your own image or prompt.
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import { parseArgs } from "node:util";
 import { Imagine } from "@imagineartofficial/sdk";
 
@@ -47,6 +48,7 @@ function readArgs() {
     process.exit(0);
   }
   if (args.download !== undefined && existsSync(args.download)) fail(`${args.download} already exists`);
+  if (args.download !== undefined && !existsSync(dirname(args.download))) fail(`there is no folder to save ${args.download} in`);
   if (args.resume !== undefined) {
     if (Object.keys(args).some((k) => k !== "resume" && k !== "download")) fail("--resume only combines with --download");
     return args;
@@ -111,6 +113,10 @@ async function makeClip() {
 
 const clip = args.resume ? await imagine.generations.wait(args.resume, VIDEO_WAIT) : await makeClip();
 const url = clip.videos?.[0]?.url;
+if (!url) {
+  console.error("that job has no video: --resume needs a video generation id");
+  process.exit(1);
+}
 console.log("video:", url);
 if (args.download) {
   // The signed URL needs no key, so none is sent to the file host.

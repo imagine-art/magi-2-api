@@ -98,6 +98,7 @@ while (($#)); do
 done
 
 [[ -z $download || ! -e $download ]] || die "$download already exists"
+[[ -z $download || -d $(dirname -- "$download") ]] || die "there is no folder to save $download in"
 if [[ -n $resume ]]; then
   [[ -z $prompt$image$frame_prompt$text_to_video$end_image$duration$aspect$no_audio ]] ||
     die "--resume only combines with --download"
@@ -139,7 +140,8 @@ else
   id=$(post video/generate "$body")
 fi
 
-video=$(wait_for "$id" | jq -r '.data.videos[0].url')
+video=$(wait_for "$id" | jq -r '.data.videos[0].url // empty')
+[[ -n $video ]] || die "that job has no video: --resume needs a video generation id"
 echo "$video"
 if [[ -n $download ]]; then
   # The signed URL needs no key, so none is sent to the file host.

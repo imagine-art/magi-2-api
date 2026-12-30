@@ -104,6 +104,8 @@ def parse_args():
 
     if args.download and os.path.exists(args.download):
         p.error(f"{args.download} already exists")
+    if args.download and not os.path.isdir(os.path.dirname(args.download) or "."):
+        p.error(f"there is no folder to save {args.download} in")
     if args.resume:
         others = (args.prompt, args.image, args.frame_prompt, args.text_to_video, args.end_image, args.no_audio,
                   args.aspect_ratio, args.duration)
@@ -166,6 +168,8 @@ def main():
     key = os.environ.get("IMAGINE_API_KEY") or sys.exit("Set IMAGINE_API_KEY (see .env.example)")
     HEADERS["Authorization"] = f"Bearer {key}"
     clip = wait_for(args.resume) if args.resume else make_clip(args)
+    if not clip.get("videos"):
+        sys.exit("that job has no video: --resume needs a video generation id")
     url = clip["videos"][0]["url"]
     print("video:", url)
     if args.download:

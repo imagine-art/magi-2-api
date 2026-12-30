@@ -61,7 +61,7 @@ class ExampleTests:
                      ("--text-to-video", "--prompt", "p", "--end-image", "https://example.com/b.jpg"),
                      (*image, "--text-to-video", "--prompt", "p"), ("--resume", "video-1", "--prompt", "p"),
                      ("--resume", "video-1", "--duration", "20"), ("--duration", "0"),
-                     ("--download", "README.md"), ("--nope",)]:
+                     ("--download", "README.md"), ("--download", "no-such-folder/clip.mp4"), ("--nope",)]:
             with self.subTest(args=[a[:40] for a in args]):
                 self.assertNotEqual(self.run_example(*args).returncode, 0)
         self.assertEqual(self.api.requests, [])
@@ -75,6 +75,14 @@ class ExampleTests:
         self.assertEqual(self.api.posts(), [])
         (download,) = [r for r in self.api.requests if r[1].startswith("/files/")]
         self.assertIsNone(download[3])
+
+
+    def test_resuming_a_job_without_a_video_is_an_error(self):
+        self.api.status = [(200, {"status": "success", "data": {"status": "completed", "images": [{"url": "x"}]}})]
+        result = self.run_example("--resume", "image-1")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("has no video", result.stderr)
+        self.assertNotIn("video:", result.stdout)
 
 
 class PollingTests(ExampleTests):
