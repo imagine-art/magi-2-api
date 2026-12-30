@@ -161,8 +161,26 @@ claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art 
 | `image_url` | string (URL) | yes | public image URL, up to 2,048 characters | `"https://…/start.jpg"` |
 | `prompt` | string | yes | 1 to 2,000 characters | `"One continuous locked-off take …"` |
 | `duration` | string | no | "4" to "30" seconds | `"10"` |
+| `end_image_url` | string (URL) | no | public image URL, up to 2,048 characters; the clip ends on it | `"https://…/end.jpg"` |
+| `aspect_ratio` | string | no | "16:9", "9:16", "1:1", "4:3", "3:4" or "21:9" | `"9:16"` |
+| `generate_audio` | boolean | no | `true` or `false` | `false` |
 
 Output is 1080p MP4 with an AAC stereo track. There is no resolution input. Live list: `GET https://api.imagine.art/v1/models/magi-2.0-frames`.
+
+### Text-to-video (`magi-2.0`)
+
+Same endpoint, with `{"model": "magi-2.0", "input": {…}}` and no start image.
+
+| Input | Type | Required | Range | Example |
+|---|---|---|---|---|
+| `prompt` | string | yes | 1 to 2,000 characters | `"a lighthouse in a storm"` |
+| `duration` | string | no | "4" to "30" seconds | `"10"` |
+| `aspect_ratio` | string | no | "16:9", "9:16", "1:1", "4:3", "3:4" or "21:9" | `"9:16"` |
+| `generate_audio` | boolean | no | `true` or `false` | `false` |
+
+Live list: `GET https://api.imagine.art/v1/models/magi-2.0`.
+
+Output URLs are signed and expire after 166 hours, so download the clips you want to keep.
 
 ## Magi 2 prompt tips
 
