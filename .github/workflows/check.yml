@@ -19,6 +19,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # The runner's own Python may refuse pip installs.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
       - run: python3 scripts/check_repo.py
       - run: bash -n examples/curl.sh && node --check examples/node.mjs && python3 -m py_compile examples/python.py
       # The example tests and their dependencies, when present.
