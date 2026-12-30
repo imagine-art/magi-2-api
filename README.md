@@ -183,7 +183,7 @@ Made a good Magi 2 clip? [Share the prompt](https://github.com/imagine-art/magi-
 
 **Is there a free tier?** Plans and any free credits are listed on [platform.imagine.art](https://platform.imagine.art/?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=faq-free).
 
-**How do I call the Magi 2 API from Python?** POST JSON to `/v1/video/generate` and poll `/v1/generations/<id>/status`. [`examples/python.py`](./examples/python.py) does it in about 40 lines with `requests`.
+**How do I call the Magi 2 API from Python?** POST JSON to `/v1/video/generate` and poll `/v1/generations/<id>/status`. [`examples/python.py`](./examples/python.py) does it with `requests`.
 
 **How long can a Magi 2 clip be?** 30 seconds (`duration` "4" to "30").
 
