@@ -120,6 +120,8 @@ curl -s https://api.imagine.art/v1/video/generate \
 
 Full loop with the start frame and polling: [`examples/curl.sh`](./examples/curl.sh).
 
+All three examples print the generation id as soon as a job is submitted, so you can still fetch a paid job if you stop waiting. The curl and Python examples retry network errors, 429 and 5xx on status checks, never resend a request that may already have been charged, and stop after `MAGI_TIMEOUT` seconds (default 900). Run their tests without a key or credits: `python -m unittest discover -s tests`.
+
 ### Node.js with [@imagineartofficial/sdk](https://github.com/imagine-art/imagine-js)
 
 ```js
@@ -181,7 +183,7 @@ Made a good Magi 2 clip? [Share the prompt](https://github.com/imagine-art/magi-
 
 **Is there a free tier?** Plans and any free credits are listed on [platform.imagine.art](https://platform.imagine.art/?utm_source=github&utm_medium=repo&utm_campaign=magi-2-api&utm_content=faq-free).
 
-**How do I call the Magi 2 API from Python?** POST JSON to `/v1/video/generate` and poll `/v1/generations/<id>/status`. [`examples/python.py`](./examples/python.py) does it in about 40 lines with `requests`.
+**How do I call the Magi 2 API from Python?** POST JSON to `/v1/video/generate` and poll `/v1/generations/<id>/status`. [`examples/python.py`](./examples/python.py) does it with `requests`.
 
 **How long can a Magi 2 clip be?** 30 seconds (`duration` "4" to "30").
 
